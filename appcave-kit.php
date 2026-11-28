@@ -1,13 +1,11 @@
 <?php
 /**
  * Plugin Name:       AppCave Kit
- * Plugin URI:        https://example.com/appcave-kit/
  * Description:       App data for one-app sites: enter the app and its versions once, and show them on the landing page, the download page and in structured data. Adds a version picker, version history, checksum verifier and app details blocks.
- * Version:           0.7.0
+ * Version:           1.0.0
  * Requires at least: 7.1
  * Requires PHP:      7.4
  * Author:            Mozi2WP
- * Author URI:        https://example.com/
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain:       appcave-kit
@@ -19,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'APPCAVE_KIT_VERSION', '0.7.0' );
+define( 'APPCAVE_KIT_VERSION', '1.0.0' );
 define( 'APPCAVE_KIT_FILE', __FILE__ );
 define( 'APPCAVE_KIT_DIR', plugin_dir_path( __FILE__ ) );
 define( 'APPCAVE_KIT_URL', plugin_dir_url( __FILE__ ) );
@@ -43,15 +41,6 @@ require_once APPCAVE_KIT_DIR . 'includes/schema.php';
 function appcave_kit_is_ready() {
 	return null !== appcave_kit_latest_version();
 }
-
-/**
- * Translations (WordPress.org language packs load these automatically; this
- * covers a manual install with a languages folder).
- */
-function appcave_kit_load_textdomain() {
-	load_plugin_textdomain( 'appcave-kit', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' );
-}
-add_action( 'init', 'appcave_kit_load_textdomain', 0 );
 
 /**
  * "Settings" link on the Plugins screen.

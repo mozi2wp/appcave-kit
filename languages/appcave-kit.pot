@@ -1,0 +1,656 @@
+# Copyright (C) 2026 Mozi2WP
+# This file is distributed under the GNU General Public License v2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: AppCave Kit 1.0.0\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-11-28T04:27:07+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"X-Generator: AppCave tools/make-pot.php\n"
+"X-Domain: appcave-kit\n"
+
+#: appcave-kit.php:57 assets/js/editor.js:33
+msgid "Settings"
+msgstr ""
+
+#: assets/js/editor.js:46
+msgid "Edit the app and its versions"
+msgstr ""
+
+#: assets/js/editor.js:67
+msgid "Show the table caption"
+msgstr ""
+
+#: assets/js/editor.js:69
+msgid "Show the SHA-256 and copy button"
+msgstr ""
+
+#: blocks/app-info/block.json
+msgctxt "block title"
+msgid "App details"
+msgstr ""
+
+#: blocks/app-info/block.json
+msgctxt "block description"
+msgid "File and app details (version, size, release date, requirements…) with the official SHA-256 and a copy button. Follows the version chosen in the picker."
+msgstr ""
+
+#: blocks/app-info/block.json blocks/download-card/block.json blocks/version-list/block.json
+msgctxt "block keyword"
+msgid "apk"
+msgstr ""
+
+#: blocks/app-info/block.json
+msgctxt "block keyword"
+msgid "file details"
+msgstr ""
+
+#: blocks/app-info/block.json blocks/checksum-verifier/block.json
+msgctxt "block keyword"
+msgid "sha-256"
+msgstr ""
+
+#: blocks/app-info/render.php:30 blocks/version-list/render.php:29
+msgid "Version"
+msgstr ""
+
+#: blocks/app-info/render.php:31 blocks/version-list/render.php:31
+msgid "Size"
+msgstr ""
+
+#: blocks/app-info/render.php:32 blocks/version-list/render.php:30
+msgid "Released"
+msgstr ""
+
+#: blocks/app-info/render.php:33
+msgid "File name"
+msgstr ""
+
+#: blocks/app-info/render.php:34 includes/data.php:298 includes/settings.php:359
+msgid "Requires"
+msgstr ""
+
+#: blocks/app-info/render.php:35 includes/data.php:299 includes/settings.php:360
+msgid "Tested up to"
+msgstr ""
+
+#: blocks/app-info/render.php:36 includes/data.php:300 includes/settings.php:361
+msgid "Architecture"
+msgstr ""
+
+#: blocks/app-info/render.php:37
+msgid "Publisher"
+msgstr ""
+
+#: blocks/app-info/render.php:38 includes/data.php:301 includes/settings.php:362
+msgid "Age rating"
+msgstr ""
+
+#: blocks/app-info/render.php:39 includes/data.php:296 includes/settings.php:346
+msgid "Category"
+msgstr ""
+
+#: blocks/app-info/render.php:40 includes/data.php:297 includes/settings.php:358
+msgid "Package name"
+msgstr ""
+
+#: blocks/app-info/render.php:41 includes/data.php:302 includes/settings.php:363
+msgid "Licence"
+msgstr ""
+
+#: blocks/app-info/render.php:42 includes/data.php:303 includes/settings.php:366
+msgid "Price"
+msgstr ""
+
+#: blocks/app-info/render.php:84 includes/blocks.php:200
+msgid "Copy code"
+msgstr ""
+
+#: blocks/checksum-verifier/block.json
+msgctxt "block title"
+msgid "Checksum verifier"
+msgstr ""
+
+#: blocks/checksum-verifier/block.json
+msgctxt "block description"
+msgid "Visitors paste the SHA-256 of their downloaded file and see whether it matches the official code of the chosen version."
+msgstr ""
+
+#: blocks/checksum-verifier/block.json
+msgctxt "block keyword"
+msgid "hash"
+msgstr ""
+
+#: blocks/checksum-verifier/block.json
+msgctxt "block keyword"
+msgid "verify"
+msgstr ""
+
+#: blocks/checksum-verifier/render.php:38
+msgid "SHA-256 of your file"
+msgstr ""
+
+#: blocks/checksum-verifier/render.php:41
+msgid "e.g. a3f96c1e0b7d…"
+msgstr ""
+
+#: blocks/checksum-verifier/render.php:48
+msgid "Check"
+msgstr ""
+
+#: blocks/checksum-verifier/render.php:50
+msgid "Spaces and capital letters are ignored."
+msgstr ""
+
+#: blocks/download-card/block.json
+msgctxt "block title"
+msgid "Version picker and download"
+msgstr ""
+
+#: blocks/download-card/block.json
+msgctxt "block description"
+msgid "Lets visitors choose a version of the app and download it. Versions come from Settings › AppCave Kit."
+msgstr ""
+
+#: blocks/download-card/block.json
+msgctxt "block keyword"
+msgid "download"
+msgstr ""
+
+#: blocks/download-card/block.json
+msgctxt "block keyword"
+msgid "version"
+msgstr ""
+
+#. translators: 1: "Version 2.4.1", 2: file size.
+#: blocks/download-card/render.php:32 includes/blocks.php:197
+#, php-format
+msgid "Download %1$s · %2$s"
+msgstr ""
+
+#. translators: %s: "Version 2.4.1".
+#. translators: %s: file size.
+#: blocks/download-card/render.php:34 includes/blocks.php:199 includes/data.php:386
+#, php-format
+msgid "Download %s"
+msgstr ""
+
+#: blocks/download-card/render.php:41
+msgid "Latest version"
+msgstr ""
+
+#: blocks/download-card/render.php:50 blocks/download-card/render.php:71
+msgid "Recommended"
+msgstr ""
+
+#: blocks/download-card/render.php:58
+msgid "Choose a version"
+msgstr ""
+
+#: blocks/version-list/block.json
+msgctxt "block title"
+msgid "Version history"
+msgstr ""
+
+#: blocks/version-list/block.json
+msgctxt "block description"
+msgid "A table of every version of the app with its date, size, changes and download link. Versions come from Settings › AppCave Kit."
+msgstr ""
+
+#: blocks/version-list/block.json
+msgctxt "block keyword"
+msgid "changelog"
+msgstr ""
+
+#: blocks/version-list/block.json
+msgctxt "block keyword"
+msgid "versions"
+msgstr ""
+
+#: blocks/version-list/render.php:25
+msgid "Each release with its date, size and main changes"
+msgstr ""
+
+#: blocks/version-list/render.php:32
+msgid "What changed"
+msgstr ""
+
+#: blocks/version-list/render.php:33 blocks/version-list/render.php:55 includes/data.php:386
+msgid "Download"
+msgstr ""
+
+#: blocks/version-list/render.php:46
+msgid "Latest"
+msgstr ""
+
+#. translators: %s: version number, read by screen readers after the word "Download".
+#: blocks/version-list/render.php:58
+#, php-format
+msgid "version %s"
+msgstr ""
+
+#: includes/bindings.php:29
+msgid "AppCave Kit: app data"
+msgstr ""
+
+#: includes/blocks.php:82
+msgid "No app version yet."
+msgstr ""
+
+#: includes/blocks.php:84
+msgid "Add one in Settings › AppCave Kit."
+msgstr ""
+
+#: includes/blocks.php:122
+msgid "Paste the SHA-256 code first."
+msgstr ""
+
+#: includes/blocks.php:123
+msgid "That doesn’t look like a SHA-256 code. It should be 64 letters and numbers (0–9, a–f)."
+msgstr ""
+
+#: includes/blocks.php:124
+msgid "No match. Delete the file and download it again from this page."
+msgstr ""
+
+#. translators: %s: "Version 2.4.1".
+#: includes/blocks.php:126
+#, php-format
+msgid "Match. This is the official %s file — safe to install."
+msgstr ""
+
+#. translators: %s: "Version 2.4.1".
+#: includes/blocks.php:128
+#, php-format
+msgid "Paste the SHA-256 code your hash-checker app shows for the downloaded file. We’ll compare it with the official code for %s."
+msgstr ""
+
+#: includes/blocks.php:129
+msgid "There is no official code for this version yet, so it can’t be checked here."
+msgstr ""
+
+#: includes/blocks.php:201
+msgid "Copied"
+msgstr ""
+
+#: includes/blocks.php:202
+msgid "Checksum copied to clipboard"
+msgstr ""
+
+#: includes/blocks.php:203
+msgid "Could not copy. Select the code and copy it by hand."
+msgstr ""
+
+#: includes/data.php:63
+msgid "Utilities"
+msgstr ""
+
+#: includes/data.php:64
+msgid "Game"
+msgstr ""
+
+#: includes/data.php:65
+msgid "Social networking"
+msgstr ""
+
+#: includes/data.php:66
+msgid "Communication"
+msgstr ""
+
+#: includes/data.php:67
+msgid "Entertainment"
+msgstr ""
+
+#: includes/data.php:68
+msgid "Photo, video and music"
+msgstr ""
+
+#: includes/data.php:69
+msgid "Education"
+msgstr ""
+
+#: includes/data.php:70
+msgid "Finance"
+msgstr ""
+
+#: includes/data.php:71
+msgid "Health and fitness"
+msgstr ""
+
+#: includes/data.php:72
+msgid "Lifestyle"
+msgstr ""
+
+#: includes/data.php:73
+msgid "Business"
+msgstr ""
+
+#: includes/data.php:74
+msgid "Travel"
+msgstr ""
+
+#: includes/data.php:75
+msgid "Shopping"
+msgstr ""
+
+#: includes/data.php:76
+msgid "Security"
+msgstr ""
+
+#. translators: Date format for release dates, see https://www.php.net/manual/datetime.format.php
+#: includes/data.php:129
+msgid "j M Y"
+msgstr ""
+
+#. translators: %s: version number.
+#: includes/data.php:185 includes/settings.php:66 includes/settings.php:254
+#, php-format
+msgid "Version %s"
+msgstr ""
+
+#: includes/data.php:270
+msgid "Free"
+msgstr ""
+
+#: includes/data.php:292 includes/settings.php:341
+msgid "App name"
+msgstr ""
+
+#: includes/data.php:293 includes/settings.php:342
+msgid "Tagline"
+msgstr ""
+
+#: includes/data.php:294 includes/settings.php:343
+msgid "Download page heading"
+msgstr ""
+
+#: includes/data.php:295
+msgid "Developer"
+msgstr ""
+
+#: includes/data.php:304
+msgid "Latest version number"
+msgstr ""
+
+#: includes/data.php:305
+msgid "Latest version (\"Version 2.4.1\")"
+msgstr ""
+
+#: includes/data.php:306
+msgid "Latest version: file size"
+msgstr ""
+
+#: includes/data.php:307
+msgid "Latest version: release date"
+msgstr ""
+
+#: includes/data.php:308
+msgid "Latest version: release month"
+msgstr ""
+
+#: includes/data.php:309
+msgid "Latest version: short note"
+msgstr ""
+
+#: includes/data.php:310
+msgid "Latest version: download address"
+msgstr ""
+
+#: includes/data.php:311
+msgid "Latest version: file name"
+msgstr ""
+
+#: includes/data.php:312
+msgid "Latest version: SHA-256"
+msgstr ""
+
+#: includes/data.php:313
+msgid "Download button text (\"Download 18.6 MB\")"
+msgstr ""
+
+#: includes/data.php:314
+msgid "Support link"
+msgstr ""
+
+#: includes/data.php:315
+msgid "Privacy policy link"
+msgstr ""
+
+#: includes/data.php:316
+msgid "Terms link"
+msgstr ""
+
+#. translators: %s: app name.
+#: includes/data.php:346
+#, php-format
+msgid "Download %s for Android"
+msgstr ""
+
+#. translators: Date format for a release month ("Oct 2026").
+#: includes/data.php:375
+msgid "M Y"
+msgstr ""
+
+#: includes/schema.php:210
+msgid "Home"
+msgstr ""
+
+#: includes/settings.php:35 includes/settings.php:36 includes/settings.php:332
+msgid "AppCave Kit"
+msgstr ""
+
+#: includes/settings.php:60
+msgid "Choose the APK file"
+msgstr ""
+
+#: includes/settings.php:61
+msgid "Use this file"
+msgstr ""
+
+#: includes/settings.php:62
+msgid "Choose the app icon"
+msgstr ""
+
+#: includes/settings.php:63
+msgid "Use this image"
+msgstr ""
+
+#: includes/settings.php:64
+msgid "Remove this version? It is deleted when you save."
+msgstr ""
+
+#: includes/settings.php:67 includes/settings.php:255
+msgid "New version"
+msgstr ""
+
+#: includes/settings.php:68
+msgid "File size and SHA-256 were filled in from the file."
+msgstr ""
+
+#: includes/settings.php:69
+msgid "File size was filled in. The SHA-256 is calculated when you save."
+msgstr ""
+
+#: includes/settings.php:130
+msgid "A version without a version number was not saved."
+msgstr ""
+
+#. translators: %s: the version number as entered.
+#: includes/settings.php:136
+#, php-format
+msgid "\"%s\" is not a valid version number (use letters, numbers, dots and dashes, for example 2.4.1). That version was not saved."
+msgstr ""
+
+#. translators: %s: version number.
+#: includes/settings.php:141
+#, php-format
+msgid "Version %s was entered twice. Only the first one was saved."
+msgstr ""
+
+#. translators: %s: version number.
+#: includes/settings.php:165
+#, php-format
+msgid "The SHA-256 for version %s is not 64 letters and numbers (0–9, a–f), so it was left empty."
+msgstr ""
+
+#. translators: %s: version number.
+#: includes/settings.php:170
+#, php-format
+msgid "Version %s has no file yet. Its download button will not work until you choose a file or enter an address."
+msgstr ""
+
+#: includes/settings.php:263
+msgid "Version number"
+msgstr ""
+
+#: includes/settings.php:267
+msgid "Release date"
+msgstr ""
+
+#: includes/settings.php:272
+msgid "Latest version (recommended download)"
+msgstr ""
+
+#: includes/settings.php:279
+msgid "File"
+msgstr ""
+
+#: includes/settings.php:282
+msgid "Upload or choose file"
+msgstr ""
+
+#: includes/settings.php:283
+msgid "Use an address instead"
+msgstr ""
+
+#: includes/settings.php:286
+msgid "Upload the APK to the Media Library and the size and SHA-256 are worked out for you. For a file hosted elsewhere, enter its address and fill both in by hand."
+msgstr ""
+
+#: includes/settings.php:292
+msgid "File size in bytes"
+msgstr ""
+
+#: includes/settings.php:302
+msgid "Short note"
+msgstr ""
+
+#: includes/settings.php:304
+msgid "Shown under the version in the picker and in the version history, for example \"Faster duplicate scan\"."
+msgstr ""
+
+#: includes/settings.php:307
+msgid "Changes (one per line)"
+msgstr ""
+
+#: includes/settings.php:311
+msgid "Remove this version"
+msgstr ""
+
+#: includes/settings.php:333
+msgid "Enter your app and its versions once. The landing page, the download page and the structured data for search engines all read from here."
+msgstr ""
+
+#: includes/settings.php:338
+msgid "App"
+msgstr ""
+
+#: includes/settings.php:342
+msgid "One short line about what the app does."
+msgstr ""
+
+#: includes/settings.php:343
+msgid "Leave empty for \"Download [app name] for Android\"."
+msgstr ""
+
+#: includes/settings.php:356
+msgid "Category as shown"
+msgstr ""
+
+#: includes/settings.php:356
+msgid "Optional, for example \"Tools · Storage\". Leave empty to show the category above."
+msgstr ""
+
+#: includes/settings.php:357
+msgid "Developer or publisher"
+msgstr ""
+
+#: includes/settings.php:359
+msgid "Minimum Android version, for example \"Android 8.0+\"."
+msgstr ""
+
+#: includes/settings.php:368
+msgid "0 for a free app."
+msgstr ""
+
+#: includes/settings.php:376
+msgid "Currency"
+msgstr ""
+
+#: includes/settings.php:378
+msgid "Three-letter code, for example USD."
+msgstr ""
+
+#: includes/settings.php:384
+msgid "Price as shown"
+msgstr ""
+
+#: includes/settings.php:384
+msgid "Optional, for example \"Free · no in-app purchases\"."
+msgstr ""
+
+#: includes/settings.php:387
+msgid "App icon"
+msgstr ""
+
+#: includes/settings.php:391
+msgid "Choose image"
+msgstr ""
+
+#: includes/settings.php:392
+msgid "Remove"
+msgstr ""
+
+#: includes/settings.php:393
+msgid "A square image, at least 512 × 512 pixels. Used in structured data."
+msgstr ""
+
+#: includes/settings.php:398
+msgid "Versions"
+msgstr ""
+
+#: includes/settings.php:399
+msgid "Visitors can choose any version listed here on the download page. Mark one as the latest; it is the recommended download everywhere else."
+msgstr ""
+
+#: includes/settings.php:410
+msgid "Add a version"
+msgstr ""
+
+#: includes/settings.php:413
+msgid "Links"
+msgstr ""
+
+#: includes/settings.php:416
+msgid "Support"
+msgstr ""
+
+#: includes/settings.php:417
+msgid "Privacy policy"
+msgstr ""
+
+#: includes/settings.php:418
+msgid "Terms"
+msgstr ""
+
+#: includes/settings.php:421
+msgid "Community links"
+msgstr ""
+
+#: includes/settings.php:424
+msgid "One per line, as \"Name | address\", for example \"Discord | https://discord.gg/…\". Added to the structured data as the app's profiles."
+msgstr ""

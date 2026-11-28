@@ -3,3 +3,7 @@
 .distignore
 phpcs.xml.dist
 *.zip
+dist
+.claude
+.vscode
+*.md
