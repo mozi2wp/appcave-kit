@@ -1,0 +1,20 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "appcave-kit/version-list",
+	"title": "Version history",
+	"category": "widgets",
+	"icon": "backup",
+	"description": "A table of every version of the app with its date, size, changes and download link. Versions come from Settings › AppCave Kit.",
+	"keywords": [ "apk", "changelog", "versions" ],
+	"textdomain": "appcave-kit",
+	"attributes": {
+		"showCaption": { "type": "boolean", "default": true }
+	},
+	"supports": {
+		"html": false
+	},
+	"editorScript": "appcave-kit-editor",
+	"style": "appcave-kit-blocks",
+	"render": "file:./render.php"
+}

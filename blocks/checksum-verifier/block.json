@@ -1,0 +1,20 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "appcave-kit/checksum-verifier",
+	"title": "Checksum verifier",
+	"category": "widgets",
+	"icon": "shield",
+	"description": "Visitors paste the SHA-256 of their downloaded file and see whether it matches the official code of the chosen version.",
+	"keywords": [ "sha-256", "hash", "verify" ],
+	"textdomain": "appcave-kit",
+	"supports": {
+		"html": false,
+		"interactivity": true,
+		"multiple": false
+	},
+	"editorScript": "appcave-kit-editor",
+	"style": "appcave-kit-blocks",
+	"viewScriptModule": "appcave-kit-view",
+	"render": "file:./render.php"
+}

@@ -1,0 +1,463 @@
+/**
+ * AppCave Kit blocks: version picker, version history, checksum verifier,
+ * app details. Values from the AppCave design (design/Download.dc.html,
+ * Main.dc.html). Colours, fonts and radii come from the theme's presets when
+ * the theme defines them (AppCave does, in light and dark), with neutral
+ * fallbacks for other themes.
+ */
+
+.wp-block-appcave-kit-download-card,
+.wp-block-appcave-kit-version-list,
+.wp-block-appcave-kit-checksum-verifier,
+.wp-block-appcave-kit-app-info {
+	--ack-base: var(--wp--preset--color--base, Canvas);
+	--ack-surface: var(--wp--preset--color--surface, Canvas);
+	--ack-surface-2: var(--wp--preset--color--surface-2, color-mix(in srgb, CanvasText 6%, Canvas));
+	--ack-text: var(--wp--preset--color--contrast, CanvasText);
+	--ack-muted: var(--wp--preset--color--muted, color-mix(in srgb, CanvasText 70%, Canvas));
+	--ack-border: var(--wp--preset--color--border, color-mix(in srgb, CanvasText 50%, Canvas));
+	--ack-hair: var(--wp--preset--color--hairline, color-mix(in srgb, CanvasText 14%, Canvas));
+	--ack-accent: var(--wp--preset--color--accent, LinkText);
+	--ack-success: var(--wp--preset--color--success, #157f3d);
+	--ack-success-bg: var(--wp--preset--color--success-bg, color-mix(in srgb, #157f3d 10%, Canvas));
+	--ack-error: var(--wp--preset--color--error, #b42318);
+	--ack-error-bg: var(--wp--preset--color--error-bg, color-mix(in srgb, #b42318 10%, Canvas));
+	--ack-display: var(--wp--preset--font-family--display, inherit);
+	--ack-body: var(--wp--preset--font-family--body, inherit);
+	--ack-mono: var(--wp--preset--font-family--mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
+	--ack-radius-card: var(--wp--custom--radius--card, 16px);
+	--ack-radius-button: var(--wp--custom--radius--button, 999px);
+}
+
+.wp-block-appcave-kit-download-card *,
+.wp-block-appcave-kit-checksum-verifier *,
+.wp-block-appcave-kit-app-info * {
+	box-sizing: border-box;
+}
+
+.appcave-kit-sr {
+	position: absolute !important;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	padding: 0;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+	border: 0;
+}
+
+/* ── Version picker (design .picker, .opt) ───────────────────── */
+.appcave-kit-picker {
+	min-width: 0;
+	margin: 28px 0 0;
+	padding: 0;
+	border: 0;
+}
+
+.appcave-kit-picker__legend {
+	margin: 0 0 12px;
+	padding: 0;
+	font: 600 15px/1.4 var(--ack-body);
+}
+
+.appcave-kit-picker__opts {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+
+.appcave-kit-opt {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	min-height: 64px;
+	padding: 12px 16px;
+	border: 1.5px solid var(--ack-hair);
+	border-radius: 14px;
+	background: var(--ack-base);
+	cursor: pointer;
+	transition: border-color 0.15s, background-color 0.15s, box-shadow 0.15s;
+}
+
+label.appcave-kit-opt:hover {
+	border-color: var(--ack-border);
+}
+
+/* Selected: works without JavaScript through :has(). */
+.appcave-kit-opt.is-selected,
+.appcave-kit-opt:has(input:checked) {
+	border-color: var(--ack-accent);
+	background: color-mix(in srgb, var(--ack-accent) 7%, var(--ack-surface));
+	box-shadow: 0 0 0 3px color-mix(in srgb, var(--ack-accent) 18%, transparent);
+}
+
+.appcave-kit-opt input {
+	flex: none;
+	width: 20px;
+	height: 20px;
+	margin: 0;
+	accent-color: var(--ack-accent);
+}
+
+.appcave-kit-opt input:focus-visible {
+	outline: 3px solid var(--ack-accent);
+	outline-offset: 3px;
+}
+
+.appcave-kit-opt__text {
+	flex: 1;
+	min-width: 0;
+}
+
+.appcave-kit-opt__name {
+	display: block;
+	font: 600 16px/1.3 var(--ack-display);
+}
+
+.appcave-kit-opt__note {
+	color: var(--ack-muted);
+	font-size: 14px;
+}
+
+.appcave-kit-opt__size {
+	font-size: 15px;
+	font-weight: 600;
+	white-space: nowrap;
+}
+
+.appcave-kit-badge {
+	display: inline-flex;
+	align-items: center;
+	min-height: 28px;
+	padding: 0 10px;
+	border-radius: 999px;
+	background: color-mix(in srgb, var(--ack-accent) 14%, transparent);
+	color: var(--ack-accent);
+	font: 600 13px/1 var(--ack-body);
+	white-space: nowrap;
+}
+
+@media (width < 400px) {
+	.appcave-kit-opt {
+		flex-wrap: wrap;
+	}
+
+	.appcave-kit-opt__text {
+		flex-basis: calc(100% - 34px);
+	}
+
+	.appcave-kit-opt .appcave-kit-badge {
+		margin-inline-start: 34px;
+	}
+}
+
+/* ── Download button (design .btn-xl) ────────────────────────── */
+.appcave-kit-dl__action {
+	margin-block-start: 24px;
+}
+
+.wp-element-button.appcave-kit-dl__button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 10px;
+	width: 100%;
+	min-height: 64px;
+	padding-inline: 32px;
+	font-size: 18px;
+	line-height: 1.25;
+	text-wrap: balance;
+	cursor: pointer;
+}
+
+.appcave-kit-dl__button svg {
+	flex: none;
+}
+
+@media (width < 480px) {
+	.wp-element-button.appcave-kit-dl__button {
+		padding-inline: 20px;
+		font-size: 17px;
+	}
+}
+
+/* ── Version history table (design .tbl) ─────────────────────── */
+.appcave-kit-versions {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	margin: 0;
+	overflow-x: auto;
+	border: 1px solid var(--ack-hair);
+	border-radius: var(--ack-radius-card);
+	background: var(--ack-surface);
+}
+
+.appcave-kit-versions table {
+	width: 100%;
+	min-width: 680px;
+	margin: 0;
+	border-collapse: collapse;
+}
+
+.appcave-kit-versions caption {
+	padding: 16px 20px 0;
+	color: var(--ack-muted);
+	font-size: 14px;
+	text-align: start;
+}
+
+.appcave-kit-versions th,
+.appcave-kit-versions td {
+	padding: 16px 20px;
+	border: 0;
+	border-bottom: 1px solid var(--ack-hair);
+	text-align: start;
+	vertical-align: middle;
+}
+
+.appcave-kit-versions thead th {
+	color: var(--ack-muted);
+	font-size: 13px;
+	font-weight: 600;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+}
+
+.appcave-kit-versions tbody tr:last-child th,
+.appcave-kit-versions tbody tr:last-child td {
+	border-bottom: 0;
+}
+
+.appcave-kit-versions tbody tr {
+	transition: background-color 0.15s;
+}
+
+.appcave-kit-versions tbody tr:hover {
+	background: var(--ack-surface-2);
+}
+
+.appcave-kit-versions tbody th {
+	font: 600 16px/1.3 var(--ack-display);
+	white-space: nowrap;
+}
+
+.appcave-kit-versions tbody th .appcave-kit-badge {
+	margin-inline-start: 8px;
+	vertical-align: middle;
+}
+
+.appcave-kit-versions tbody td {
+	color: var(--ack-muted);
+}
+
+.appcave-kit-versions tbody td a {
+	color: var(--ack-accent);
+}
+
+/* ── Checksum verifier (design .field, .input, .res) ─────────── */
+.appcave-kit-verify__lede {
+	max-width: 64ch;
+	margin: 8px 0 0;
+	color: var(--ack-muted);
+}
+
+.appcave-kit-verify__form {
+	margin: 20px 0 0;
+}
+
+.appcave-kit-verify__label {
+	display: block;
+	margin-bottom: 8px;
+	font-size: 15px;
+	font-weight: 600;
+}
+
+.appcave-kit-verify__row {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+}
+
+.appcave-kit-input {
+	flex: 1 1 260px;
+	min-width: 0;
+	min-height: 52px;
+	padding: 0 16px;
+	border: 1.5px solid var(--ack-border);
+	border-radius: 14px;
+	background: var(--ack-base);
+	color: var(--ack-text);
+	font: 500 14px/1 var(--ack-mono);
+	transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.appcave-kit-input::placeholder {
+	color: var(--ack-muted);
+	opacity: 1;
+}
+
+.appcave-kit-input:hover {
+	border-color: var(--ack-text);
+}
+
+.appcave-kit-input:focus {
+	outline: none;
+	border-color: var(--ack-accent);
+	box-shadow: 0 0 0 4px color-mix(in srgb, var(--ack-accent) 25%, transparent);
+}
+
+.appcave-kit-input[aria-invalid="true"] {
+	border-color: var(--ack-error);
+}
+
+.wp-element-button.appcave-kit-ghost {
+	min-height: 52px;
+	padding-inline: 22px;
+	border: var(--wp--custom--button--ghost-border, 1.5px) solid var(--ack-border);
+	background: transparent;
+	color: var(--ack-text);
+	box-shadow: none;
+	cursor: pointer;
+}
+
+.wp-element-button.appcave-kit-ghost:hover {
+	background: var(--ack-surface-2);
+	color: var(--ack-text);
+}
+
+.appcave-kit-hint {
+	margin: 8px 0 0;
+	color: var(--ack-muted);
+	font-size: 14px;
+}
+
+.appcave-kit-res {
+	display: flex;
+	align-items: flex-start;
+	gap: 10px;
+	margin: 12px 0 0;
+	padding: 12px 14px;
+	border-radius: 12px;
+	font-size: 15px;
+	font-weight: 500;
+}
+
+.appcave-kit-res[hidden] {
+	display: none;
+}
+
+.appcave-kit-res svg {
+	flex: none;
+	margin-top: 2px;
+}
+
+.appcave-kit-res--ok {
+	background: var(--ack-success-bg);
+	color: var(--ack-success);
+}
+
+.appcave-kit-res--bad {
+	background: var(--ack-error-bg);
+	color: var(--ack-error);
+}
+
+/* ── App details (design .dl) and official code (.sha, .chip-btn) ── */
+.appcave-kit-details {
+	width: 100%;
+	margin: 8px 0 0;
+	border-collapse: collapse;
+	font-size: 15px;
+}
+
+.appcave-kit-details th,
+.appcave-kit-details td {
+	padding: 12px 0;
+	border: 0;
+	border-bottom: 1px solid var(--ack-hair);
+	vertical-align: top;
+}
+
+.appcave-kit-details tr:last-child th,
+.appcave-kit-details tr:last-child td {
+	border-bottom: 0;
+}
+
+.appcave-kit-details th {
+	padding-inline-end: 16px;
+	color: var(--ack-muted);
+	font-weight: 400;
+	text-align: start;
+	white-space: nowrap;
+}
+
+.appcave-kit-details td {
+	font-weight: 600;
+	text-align: end;
+	overflow-wrap: anywhere;
+}
+
+.appcave-kit-sha {
+	margin-block-start: 14px;
+}
+
+.appcave-kit-sha__label {
+	margin: 0;
+	font-size: 15px;
+	font-weight: 600;
+}
+
+.appcave-kit-sha__code {
+	margin: 10px 0 0;
+	padding: 12px 14px;
+	border-radius: 12px;
+	background: var(--ack-surface-2);
+	color: var(--ack-muted);
+	font: 500 13px/1.5 var(--ack-mono);
+	overflow-wrap: anywhere;
+}
+
+.appcave-kit-sha__code code {
+	padding: 0;
+	background: none;
+	color: inherit;
+	font: inherit;
+}
+
+.wp-element-button.appcave-kit-chip {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	min-height: 40px;
+	margin-block-start: 10px;
+	padding: 0 14px;
+	border: 1.5px solid var(--ack-border);
+	border-radius: var(--ack-radius-button);
+	background: transparent;
+	color: var(--ack-text);
+	box-shadow: none;
+	font: 600 14px/1 var(--ack-body);
+	white-space: nowrap;
+	cursor: pointer;
+}
+
+.wp-element-button.appcave-kit-chip:hover {
+	background: var(--ack-surface-2);
+	color: var(--ack-text);
+}
+
+.appcave-kit-chip[hidden],
+.appcave-kit-chip__icon[hidden] {
+	display: none;
+}
+
+/* Notice for editors when no version has been entered yet. */
+.appcave-kit-empty {
+	margin: 0;
+	padding: 14px 16px;
+	border: 1px dashed var(--ack-border);
+	border-radius: 12px;
+	color: var(--ack-muted);
+	font-size: 15px;
+}

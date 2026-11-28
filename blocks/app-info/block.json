@@ -1,0 +1,34 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "appcave-kit/app-info",
+	"title": "App details",
+	"category": "widgets",
+	"icon": "info-outline",
+	"description": "File and app details (version, size, release date, requirements…) with the official SHA-256 and a copy button. Follows the version chosen in the picker.",
+	"keywords": [ "apk", "file details", "sha-256" ],
+	"textdomain": "appcave-kit",
+	"attributes": {
+		"rows": {
+			"type": "array",
+			"default": [
+				{ "label": "Version", "field": "version" },
+				{ "label": "Size", "field": "size" },
+				{ "label": "Released", "field": "released" },
+				{ "label": "Requires", "field": "requires" },
+				{ "label": "Tested up to", "field": "tested" },
+				{ "label": "Architecture", "field": "architecture" },
+				{ "label": "Publisher", "field": "developer" }
+			]
+		},
+		"showChecksum": { "type": "boolean", "default": true }
+	},
+	"supports": {
+		"html": false,
+		"interactivity": true
+	},
+	"editorScript": "appcave-kit-editor",
+	"style": "appcave-kit-blocks",
+	"viewScriptModule": "appcave-kit-view",
+	"render": "file:./render.php"
+}

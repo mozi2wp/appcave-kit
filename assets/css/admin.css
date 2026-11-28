@@ -1,0 +1,109 @@
+/* AppCave Kit settings screen. */
+.appcave-kit-intro {
+	max-width: 70ch;
+	font-size: 14px;
+}
+
+.appcave-kit-versions {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+	max-width: 960px;
+}
+
+.appcave-kit-version {
+	margin: 0;
+	padding: 8px 20px 16px;
+	border: 1px solid #c3c4c7;
+	border-radius: 4px;
+	background: #fff;
+}
+
+.appcave-kit-version__title {
+	padding: 0 6px;
+	font-size: 14px;
+	font-weight: 600;
+}
+
+.appcave-kit-version p {
+	margin: 12px 0 0;
+}
+
+.appcave-kit-version label {
+	display: block;
+	margin-bottom: 4px;
+	font-weight: 600;
+}
+
+.appcave-kit-version__grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+	gap: 0 20px;
+	align-items: end;
+}
+
+.appcave-kit-version__grid input:not([type="radio"]) {
+	width: 100%;
+}
+
+.appcave-kit-version__sha {
+	grid-column: span 2;
+}
+
+.appcave-kit-version__latest {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	min-height: 30px;
+}
+
+.appcave-kit-version__latest label {
+	display: inline;
+	margin: 0;
+}
+
+.appcave-kit-version__url {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+}
+
+.appcave-kit-version__url label {
+	flex-basis: 100%;
+	margin: 0;
+}
+
+.appcave-kit-version__url input {
+	flex: 1 1 320px;
+}
+
+.appcave-kit-version__buttons {
+	display: inline-flex;
+	align-items: center;
+	gap: 12px;
+}
+
+.appcave-kit-version input[readonly] {
+	background: #f6f7f7;
+}
+
+.appcave-kit-version__status:empty {
+	display: none;
+}
+
+.appcave-kit-version__status {
+	color: #00731a;
+}
+
+.appcave-kit-icon__preview img {
+	display: block;
+	margin-bottom: 8px;
+	border-radius: 14px;
+}
+
+@media (max-width: 600px) {
+	.appcave-kit-version__sha {
+		grid-column: auto;
+	}
+}

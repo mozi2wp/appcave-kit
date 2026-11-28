@@ -1,0 +1,36 @@
+<?xml version="1.0"?>
+<ruleset name="AppCave Kit">
+	<description>WordPress Coding Standards for the AppCave Kit plugin. Run from the theme folder, which holds the tools: vendor\bin\phpcs --standard=..\..\plugins\appcave-kit\phpcs.xml.dist</description>
+
+	<file>.</file>
+	<exclude-pattern>/vendor/*</exclude-pattern>
+	<exclude-pattern>/node_modules/*</exclude-pattern>
+
+	<arg name="extensions" value="php"/>
+	<arg value="sp"/>
+
+	<rule ref="WordPress"/>
+
+	<!-- *.asset.php is the WordPress naming for script dependency files. -->
+	<rule ref="WordPress.Files.FileName.NotHyphenatedLowercase">
+		<exclude-pattern>*.asset.php</exclude-pattern>
+	</rule>
+	<rule ref="PHPCompatibilityWP"/>
+	<config name="testVersion" value="7.4-"/>
+
+	<rule ref="WordPress.WP.I18n">
+		<properties>
+			<property name="text_domain" type="array">
+				<element value="appcave-kit"/>
+			</property>
+		</properties>
+	</rule>
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
+		<properties>
+			<property name="prefixes" type="array">
+				<element value="appcave_kit"/>
+				<element value="APPCAVE_KIT"/>
+			</property>
+		</properties>
+	</rule>
+</ruleset>
