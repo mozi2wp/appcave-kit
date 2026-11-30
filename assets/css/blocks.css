@@ -133,7 +133,10 @@ label.appcave-kit-opt:hover {
 	padding: 0 10px;
 	border-radius: 999px;
 	background: color-mix(in srgb, var(--ack-accent) 14%, transparent);
-	color: var(--ack-accent);
+	/* Pure accent on its own tint drops below 4.5:1 on some presets (Hub
+	   Sunset 4.31, Night City 4.42); 80% accent + 20% text keeps the hue and
+	   passes on every look (lowest 5.28:1). */
+	color: color-mix(in srgb, var(--ack-accent) 80%, var(--ack-text));
 	font: 600 13px/1 var(--ack-body);
 	white-space: nowrap;
 }
